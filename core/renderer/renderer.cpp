@@ -98,6 +98,11 @@ void Renderer::commit(const glm::vec2& res) {
   m_shader->bind();
 
   // Binding the last pass's texture
+  if (m_passes.size() == 0) {
+    log_warn("There are no passes to renderer.\n");
+    return;
+  }
+
   FrameBuffer* last_pass = m_passes.back();
   last_pass->bind_color_channel();
 

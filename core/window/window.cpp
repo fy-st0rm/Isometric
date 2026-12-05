@@ -3,7 +3,7 @@
 namespace core {
 
 Window::Window(i32 width, i32 height, const std::string& title)
-  : m_width(width), m_height(height), m_title(title) {
+  : m_width(width), m_height(height), m_title(title), m_running(false) {
 
   panic(SDL_Init(SDL_INIT_EVERYTHING) == 0, "Failed to initialize SDL");
 
@@ -28,6 +28,9 @@ Window::Window(i32 width, i32 height, const std::string& title)
 
   // Disable vsync
   SDL_GL_SetSwapInterval(0);
+
+  // Make the window running
+  m_running = true;
 }
 
 Window::~Window() {

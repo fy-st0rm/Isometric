@@ -9,6 +9,9 @@ public:
   void swap();
 
 public:
+  inline b8 is_running() const { return m_running; }
+  inline void close() { m_running = false; }
+
   inline std::string get_gl_version() const {
     return std::format(
       "{}.{}",
@@ -23,6 +26,7 @@ public:
 private:
   i32 m_width, m_height;
   std::string m_title;
+  b8 m_running;
 
   SDL_Window* m_sdl_window;
   SDL_GLContext m_gl_context;

@@ -17,33 +17,45 @@
 #define LOG_WARN   93
 #define LOG_INFO   95
 
-#define log_typed(type, ...)         \
-  ({                                 \
-    printf("\033[%dm", type);        \
-    printf(__VA_ARGS__);             \
-    printf("\033[%dm", LOG_NORMAL);  \
+#define log_typed(type, ...)              \
+  ({                                      \
+    printf("\033[%dm", type);             \
+    printf(__VA_ARGS__);                  \
+    printf("\033[%dm", LOG_NORMAL);       \
+  })
+
+#define log(...)                          \
+  ({                                      \
+    log_typed(LOG_NORMAL, "[LOG]:    ");  \
+    log_typed(LOG_NORMAL, "%s:%d: ", __FILE__, __LINE__); \
+    log_typed(LOG_NORMAL, __VA_ARGS__);   \
   })
 
 #define log_sucess(...)                   \
   ({                                      \
     log_typed(LOG_SUCESS, "[SUCESS]: ");  \
+    log_typed(LOG_SUCESS, "%s:%d: ", __FILE__, __LINE__); \
     log_typed(LOG_SUCESS, __VA_ARGS__);   \
   })
 
 #define log_warn(...)                     \
   ({                                      \
     log_typed(LOG_WARN,   "[WARN]:   ");  \
+    log_typed(LOG_WARN, "%s:%d: ", __FILE__, __LINE__); \
     log_typed(LOG_WARN, __VA_ARGS__);     \
   })
 
 #define log_error(...)                    \
   ({                                      \
     log_typed(LOG_ERROR,  "[ERROR]:  ");  \
+    log_typed(LOG_ERROR, "%s:%d: ", __FILE__, __LINE__); \
     log_typed(LOG_ERROR, __VA_ARGS__);    \
   })
 
 #define log_info(...)                     \
   ({                                      \
     log_typed(LOG_INFO,   "[INFO]:   ");  \
+    log_typed(LOG_INFO, "%s:%d: ", __FILE__, __LINE__); \
     log_typed(LOG_INFO, __VA_ARGS__);     \
   })
+
