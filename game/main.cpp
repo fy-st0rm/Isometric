@@ -1,6 +1,7 @@
 #include "core.h"
 #include "config.h"
 #include "state.h"
+#include "map/map_renderer.h"
 
 #define WIN_WIDTH 800
 #define WIN_HEIGHT 600
@@ -39,6 +40,8 @@ int main(int argc, char** argv) {
   shader.bind();
   shader.set_arrayi("textures", samplers, MAX_TEXTURE_SAMPLES);
 
+  game::MapRenderer mr;
+
   // Main loop
   while (state.window.is_running()) {
     SDL_Event event;
@@ -59,14 +62,8 @@ int main(int argc, char** argv) {
       shader.bind();
       shader.set_mat4f("mvp", vp, false);
 
-      state.renderer.push_quad({
-        {0,0,0},
-        {100,100},
-        glm::mat4(1),
-        &state.renderer.white_texture(),
-        {0,0,1,1},
-        {0,1,1,1}
-      });
+      mr.render(state.renderer);
+
       state.renderer.end_pass();
 
       state.renderer.commit({800, 600});

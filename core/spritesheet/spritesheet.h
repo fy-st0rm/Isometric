@@ -2,16 +2,14 @@
 
 #include "common.h"
 #include "texture/texture.h"
+#include "frame.h"
 
 namespace core {
 
-using Frame  = glm::vec4;
-using Frames = std::vector<Frame>;
-
-class Sprite {
+class SpriteSheet {
 public:
-  Sprite(const std::string& path, i32 rows, i32 cols);
-  ~Sprite();
+  SpriteSheet(const std::string& path, i32 rows, i32 cols);
+  ~SpriteSheet();
 
 public:
   Texture* get_texture() { return m_texture.get(); }
@@ -28,9 +26,10 @@ public:
   Frame  extract_frame(i32 row, i32 col);
 
   void bind();
+  void unbind();
 
 private:
-  std::shared_ptr<Texture> m_texture;
+  std::unique_ptr<Texture> m_texture;
   i32 m_cols, m_rows;
 
   TextureFilter m_sprite_filter = {
@@ -38,7 +37,7 @@ private:
     .mag_filter = GL_NEAREST,
     .wrap_s = GL_CLAMP_TO_EDGE,
     .wrap_t = GL_CLAMP_TO_EDGE,
-    .flip = true
+    .flip = false,
   };
 };
 

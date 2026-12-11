@@ -1,7 +1,7 @@
 #pragma once
 
 #include "common.h"
-#include "sprite/sprite.h"
+#include "spritesheet/frame.h"
 
 namespace core {
 

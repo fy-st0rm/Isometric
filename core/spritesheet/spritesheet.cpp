@@ -1,16 +1,16 @@
-#include "sprite.h"
+#include "spritesheet.h"
 
 namespace core {
 
-Sprite::Sprite(const std::string& path, i32 rows, i32 cols)
+SpriteSheet::SpriteSheet(const std::string& path, i32 rows, i32 cols)
   : m_rows(rows), m_cols(cols) {
-  m_texture = std::make_shared<Texture>(path, m_sprite_filter);
+  m_texture = std::make_unique<Texture>(path, m_sprite_filter);
 }
 
-Sprite::~Sprite() {
+SpriteSheet::~SpriteSheet() {
 }
 
-Frames Sprite::extract_frames(i32 at_row, i32 column_start, i32 column_end) {
+Frames SpriteSheet::extract_frames(i32 at_row, i32 column_start, i32 column_end) {
   Frames frames;
 
   for (i32 i = column_start; i <= column_end; i++) {
@@ -24,7 +24,7 @@ Frames Sprite::extract_frames(i32 at_row, i32 column_start, i32 column_end) {
   return frames;
 }
 
-Frame Sprite::extract_frame(i32 row, i32 col) {
+Frame SpriteSheet::extract_frame(i32 row, i32 col) {
   return {
     (f32) col / m_cols,
     (f32) row / m_rows,
@@ -33,8 +33,12 @@ Frame Sprite::extract_frame(i32 row, i32 col) {
   };
 }
 
-void Sprite::bind() {
+void SpriteSheet::bind() {
   m_texture->bind();
+}
+
+void SpriteSheet::unbind() {
+  m_texture->unbind();
 }
 
 } // namespace core

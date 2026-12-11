@@ -100,7 +100,7 @@ void build_core() {
   cbuild_srcs(
     &build,
     "./core/ecs/ecs.cpp",
-    "./core/sprite/sprite.cpp",
+    "./core/spritesheet/spritesheet.cpp",
     "./core/animator/animator.cpp",
     "./core/base/utils.cpp",
     "./core/base/error.cpp",
@@ -248,6 +248,7 @@ void build_game(int argc, char** argv) {
   // :src
   cbuild_srcs(
     &build,
+    "./game/map/map_renderer.cpp",
     "./game/main.cpp"
   );
   cbuild_execute(&build);
