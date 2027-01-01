@@ -7,9 +7,44 @@ MapRenderer::MapRenderer() {
   m_ss = std::make_unique<core::SpriteSheet>("./assets/sprites.png", 1, 1);
   m_map = std::make_unique<Map<i32>>(3, 3, 3);
 
-  m_map->set_tile(1, {0,0,0});
-  m_map->set_tile(1, {0,2,0});
-  m_map->set_tile(1, {1,1,0});
+  // Layer 0
+  m_map->set_tile(1, {0, 0, 0});
+  m_map->set_tile(1, {0, 0, 1});
+  m_map->set_tile(1, {0, 0, 2});
+
+  m_map->set_tile(1, {1, 0, 0});
+  m_map->set_tile(1, {1, 0, 1});
+  m_map->set_tile(1, {1, 0, 2});
+
+  m_map->set_tile(1, {2, 0, 0});
+  m_map->set_tile(1, {2, 0, 1});
+  m_map->set_tile(1, {2, 0, 2});
+
+  // Layer 1
+  m_map->set_tile(1, {0, 1, 0});
+  m_map->set_tile(1, {0, 1, 1});
+  m_map->set_tile(1, {0, 1, 2});
+
+  m_map->set_tile(1, {1, 1, 0});
+  m_map->set_tile(1, {1, 1, 1});
+  // m_map->set_tile(1, {1, 1, 2});
+
+  m_map->set_tile(1, {2, 1, 0});
+  // m_map->set_tile(1, {2, 1, 1});
+  // m_map->set_tile(1, {2, 1, 2});
+
+  // Layer 2
+  m_map->set_tile(1, {0, 2, 0});
+  m_map->set_tile(1, {0, 2, 1});
+  //m_map->set_tile(1, {0, 2, 2});
+
+  m_map->set_tile(1, {1, 2, 0});
+  //m_map->set_tile(1, {1, 2, 1});
+  //m_map->set_tile(1, {1, 2, 2});
+
+  //m_map->set_tile(1, {2, 2, 0});
+  //m_map->set_tile(1, {2, 2, 1});
+  //m_map->set_tile(1, {2, 2, 2});
 }
 
 MapRenderer::~MapRenderer() {
